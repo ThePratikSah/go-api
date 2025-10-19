@@ -3,7 +3,9 @@ package handlers
 import (
 	"database/sql"
 	"net/http"
+	"strconv"
 
+	helper "github.com/ThePratikSah/goapi/helpers"
 	"github.com/ThePratikSah/goapi/models"
 	"github.com/ThePratikSah/goapi/utils"
 	"github.com/gin-gonic/gin"
@@ -14,24 +16,18 @@ type UserHandler struct {
 }
 
 func (h *UserHandler) GetUsers(c *gin.Context) {
-	// TODO: we'll focus on skip and limit later
-	rows, err := h.DB.Query("SELECT * FROM users")
+	limit, err := strconv.Atoi(c.DefaultQuery("limit", "10"))
+	if err != nil || limit <= 0 {
+		limit = 10
+	}
+	if limit > 50 {
+		limit = 50
+	}
+
+	users, err := helper.GetUsers(h.DB, limit)
 	if err != nil {
 		utils.RespondError(c, http.StatusInternalServerError, err.Error())
 		return
-	}
-	defer rows.Close()
-
-	var users []models.User
-
-	for rows.Next() {
-		var u models.User
-
-		if err := rows.Scan(&u.ID, &u.Name, &u.Email); err != nil {
-			utils.RespondError(c, http.StatusInternalServerError, err.Error())
-			return
-		}
-		users = append(users, u)
 	}
 
 	utils.RespondJSON(c, http.StatusOK, users)
