@@ -59,8 +59,8 @@ http://localhost:8080
 
 | Method | Endpoint | Description |
 |--------|-----------|-------------|
-| `GET` | `/api/users` | Fetch all users |
-| `POST` | `/api/users` | Create a new user |
+| `GET` | `/api/v1/users` | Fetch all users |
+| `POST` | `/api/v1/users` | Create a new user |
 
 ---
 
@@ -68,7 +68,7 @@ http://localhost:8080
 
 **Request**
 ```bash
-curl -X POST http://localhost:8080/api/users \
+curl -X POST http://localhost:8080/api/v1/users \
   -H "Content-Type: application/json" \
   -d '{"name": "John Doe", "email": "john@example.com"}'
 ```
@@ -86,7 +86,7 @@ curl -X POST http://localhost:8080/api/users \
 
 **Request**
 ```bash
-curl http://localhost:8080/api/users
+curl http://localhost:8080/api/v1/users
 ```
 
 **Response**
@@ -108,10 +108,10 @@ curl http://localhost:8080/api/users
 	-	`routes/product.go`
 2.	Register it in `routes/routes.go`:
 ```bash
-RegisterProductRoutes(api, db)
+RegisterProductRoutes(rg, db)
 ```
 3.	Done ✅
-  - You now have /api/products endpoints ready.
+  - You now have /api/v1/products endpoints ready.
 
 ---
 
