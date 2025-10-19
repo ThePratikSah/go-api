@@ -6,8 +6,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func RegisterRoutes(r *gin.Engine, db *sql.DB) {
-	api := r.Group("/api")
-
-	RegisterUserRoutes(api, db)
+func RegisterRoutes(rg *gin.RouterGroup, db *sql.DB) {
+	RegisterUserRoutes(rg, db)
 }
