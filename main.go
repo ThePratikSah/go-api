@@ -28,8 +28,11 @@ func main() {
 		log.Fatal(err)
 	}
 
+	api := r.Group("/api")
+	v1 := api.Group("/v1")
+
 	// register root route
-	routes.RegisterRoutes(r, db)
+	routes.RegisterRoutes(v1, db)
 
 	server := &http.Server{
 		Addr:    ":8080",
@@ -50,7 +53,7 @@ func main() {
 	// kill -9 is syscall.SIGKILL but can't be caught, so don't need add it
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
-	log.Println("Shutdown Server ...")
+	log.Println("Shutdown Server...")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
