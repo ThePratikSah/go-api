@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strconv"
 
-	helper "github.com/ThePratikSah/goapi/helpers"
+	"github.com/ThePratikSah/goapi/helpers"
 	"github.com/ThePratikSah/goapi/models"
 	"github.com/ThePratikSah/goapi/utils"
 	"github.com/gin-gonic/gin"
@@ -24,7 +24,7 @@ func (h *UserHandler) GetUsers(c *gin.Context) {
 		limit = 50
 	}
 
-	users, err := helper.GetUsers(h.DB, limit)
+	users, err := helpers.GetUsers(h.DB, limit)
 	if err != nil {
 		utils.RespondError(c, http.StatusInternalServerError, err.Error())
 		return
